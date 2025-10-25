@@ -1,0 +1,10 @@
+[
+  {
+    "address": "alisa",
+    "balance": 100
+  },
+  {
+    "address": "bob",
+    "balance": 50
+  }
+]
