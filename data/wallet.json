@@ -1,10 +1,1 @@
-[
-  {
-    "address": "alisa",
-    "balance": 100
-  },
-  {
-    "address": "bob",
-    "balance": 50
-  }
-]
+[{"address":"alisa","balance":800},{"address":"bob","balance":50},{"address":"alza","balance":100}]
