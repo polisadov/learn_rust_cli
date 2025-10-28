@@ -1,5 +1,6 @@
 use std::env;
 use wallet::state::State;
+use wallet::state::WalletFunctions;
 
 fn main() {
     let args: Vec<String> = env::args().collect();

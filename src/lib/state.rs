@@ -1,5 +1,5 @@
-use std::fs;
 use crate::wallet::Wallet;
+use std::fs;
 
 #[derive(serde::Deserialize, Debug)]
 pub struct State {
@@ -41,8 +41,29 @@ impl State {
 
         Err("Wallet non found".to_owned())
     }
+}
 
-    pub fn add(&mut self, address: &str, delta: u64) -> std::result::Result<&Wallet, String> {
+pub trait WalletFunctions {
+    fn new(&mut self, address: &str, amount: u64) -> std::result::Result<&Wallet, String>;
+    fn add(&mut self, address: &str, delta: u64) -> std::result::Result<&Wallet, String>;
+}
+
+impl WalletFunctions for State {
+    fn new(&mut self, address: &str, amount: u64) -> std::result::Result<&Wallet, String> {
+        for wallet in &mut self.wallets {
+            if wallet.address == address {
+                return Err("Wallet already exists".to_owned());
+            }
+        }
+
+        let wallet = Wallet::new(address, amount);
+
+        self.wallets.push(wallet);
+
+        Ok(self.wallets.last().unwrap())
+    }
+
+    fn add(&mut self, address: &str, delta: u64) -> std::result::Result<&Wallet, String> {
         for wallet in &mut self.wallets {
             if wallet.address == address {
                 wallet.balance += delta;
@@ -52,19 +73,5 @@ impl State {
         }
 
         Err("Wallet non found".to_owned())
-    }
-
-    pub fn new(&mut self, address: &str, amount: u64) -> std::result::Result<&Wallet, String> {
-        for wallet in &mut self.wallets {
-            if wallet.address == address {
-                return Err("Wallet non found".to_owned());
-            }
-        }
-
-        let  wallet = Wallet::new(address, amount);
-
-        self.wallets.push(wallet);
-
-        Ok(self.wallets.last().unwrap())
     }
 }
